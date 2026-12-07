@@ -1,0 +1,13 @@
+/* 07. 하단 정보 */
+.footer { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 65px clamp(24px, 5vw, 80px) 35px; color: #bbb; background: #111214; font-size: 10px; }
+.footer-main { display: grid; grid-template-columns: 1fr 2fr auto; gap: 50px; align-items: start; }
+.footer-brand { color: white; }
+.footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+.footer-links div { display: grid; align-content: start; gap: 8px; }
+.footer-links strong { margin-bottom: 5px; color: white; font-size: 11px; }
+.footer-links a:hover { color: white; }
+.socials { display: flex; gap: 18px; color: white; }
+.footer-bottom { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 30px; margin-top: 60px; padding-top: 24px; border-top: 1px solid #3a3a3a; line-height: 1.8; }
+.footer-bottom button { position: absolute; top: 22px; right: 0; border: 0; color: white; background: transparent; font-size: 9px; letter-spacing: .15em; }
+.disclaimer { padding-right: 45px; text-align: right; color: #777; }
+

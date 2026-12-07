@@ -1,0 +1,89 @@
+/* 08. 팝업 및 상세 화면 */
+.reveal {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(42px) scale(.94);
+  transition:
+    opacity .5s ease,
+    filter .5s ease,
+    transform .65s cubic-bezier(.18, 1.35, .35, 1);
+  will-change: opacity, filter, transform;
+}
+.reveal.is-visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+.reveal:not(.is-visible) { transition-delay: 0ms !important; }
+.overlay { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; color: white; background: rgb(0 0 0 / .79); backdrop-filter: blur(8px); animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; } }
+.overlay-close { position: absolute; z-index: 3; top: 25px; right: 28px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; color: inherit; background: transparent; }
+.search-panel { width: min(760px, 85vw); }
+.search-panel > p, .account-modal > p, .side-panel > p { font-size: 9px; letter-spacing: .35em; color: #999; }
+.search-panel > div { display: flex; gap: 18px; align-items: center; border-bottom: 1px solid white; }
+.search-panel input { width: 100%; padding: 17px 0; border: 0; outline: 0; color: white; background: transparent; font-family: "Song Myung"; font-size: clamp(27px, 5vw, 54px); }
+.search-panel > span { display: block; margin-top: 15px; color: #777; font-size: 10px; }
+.search-panel > button { display: flex; align-items: center; gap: 10px; margin-top: 30px; border: 0; color: white; background: transparent; }
+.account-modal { position: relative; width: min(430px, 100%); padding: 55px; color: #111; background: #f4f2ef; }
+.account-modal h2 { margin: 8px 0 32px; font-family: "Song Myung"; font-size: 31px; font-weight: 400; }
+.account-modal label { display: block; margin: 16px 0; font-size: 10px; }
+.account-modal input { display: block; width: 100%; margin-top: 7px; padding: 13px 0; border: 0; border-bottom: 1px solid #999; outline: 0; background: transparent; font-size: 13px; }
+.primary-button { width: 100%; padding: 16px; border: 1px solid #111; color: white; background: #111; font-size: 12px; transition: .2s; }
+.primary-button:hover { color: #111; background: transparent; }
+.account-modal .primary-button { margin-top: 24px; }
+.text-button { width: 100%; margin-top: 13px; border: 0; background: none; font-size: 10px; text-decoration: underline; }
+.side-panel { position: fixed; z-index: 90; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); padding: 85px 45px 45px; color: white; background: #111; transform: translateX(102%); transition: transform .45s cubic-bezier(.2,.75,.2,1); box-shadow: -20px 0 50px rgb(0 0 0 / .25); }
+.side-panel.is-open { transform: none; }
+.side-panel > a, .side-panel > .menu-item { display: flex; align-items: center; gap: 15px; width: 100%; padding: 18px 0; border-bottom: 1px solid #333; font-family: "Song Myung"; font-size: 26px; white-space: nowrap; }
+.side-panel > .menu-item { margin: 0; color: inherit; letter-spacing: normal; cursor: default; }
+.side-panel > a span { color: #666; font-family: Georgia; font-size: 10px; font-style: italic; }
+.menu-login { display: flex; align-items: center; gap: 10px; margin-top: 40px; border: 0; color: #aaa; background: none; font-size: 11px; }
+.cart-panel h2 { margin: 0 0 25px; font-family: "Song Myung"; font-size: 33px; font-weight: 400; }
+.cart-list { max-height: 55vh; overflow: auto; }
+.empty-cart { height: 240px; display: grid; place-content: center; justify-items: center; gap: 14px; color: #777; font-size: 11px; border: 1px solid #333; }
+.cart-item { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #333; }
+.cart-item img { width: 90px; height: 65px; object-fit: contain; background: #eee; }
+.cart-item div { display: grid; gap: 6px; font-size: 11px; }
+.cart-item div span { color: #999; }
+.cart-item button { border: 0; color: #777; background: none; }
+.cart-total { display: flex; justify-content: space-between; margin: 28px 0 16px; font-size: 12px; }
+.cart-panel .primary-button { color: #111; background: white; border-color: white; }
+.product-overlay { padding: 16px; }
+.product-modal { position: relative; width: min(1280px, 100%); max-height: calc(100svh - 32px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); align-items: stretch; overflow: auto; overscroll-behavior: contain; color: #111; background: #000; }
+.product-modal > .overlay-close { top: 16px; right: 36px; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / .35); border-radius: 50%; color: white; background: rgb(0 0 0 / .8); line-height: 1; }
+.product-modal > .overlay-close::before,
+.product-modal > .overlay-close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 20px; height: 2px; border-radius: 1px; background: currentColor; pointer-events: none; }
+.product-modal > .overlay-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.product-modal > .overlay-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.product-image { min-width: 0; padding: 0; background: #000; }
+.product-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+/* The complete photograph sets the row height; longer details scroll within it. */
+.product-detail { min-width: 0; min-height: 0; contain: size; overflow-y: auto; overscroll-behavior: contain; padding: 32px; background: #f2f0ec; }
+.product-detail > p { margin: 0 36px 10px 0; color: #777; font-size: 10px; line-height: 1.5; letter-spacing: .16em; }
+.product-detail h2 { margin: 8px 0 6px; font-family: "Song Myung"; font-size: 32px; line-height: 1.2; font-weight: 400; }
+.product-detail > span { display: block; color: #777; font-size: 10px; line-height: 1.5; letter-spacing: .12em; }
+.product-detail > strong { display: block; margin: 18px 0 14px; font-size: 22px; font-weight: 700; }
+.product-detail table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+.product-detail th, .product-detail td { border-bottom: 1px solid #ccc; padding: 8px 0; text-align: left; line-height: 1.5; }
+.product-detail th { width: 86px; padding-right: 12px; font-weight: 500; white-space: nowrap; }
+.product-detail > .product-note { margin: 16px 0; font-size: 12px; line-height: 1.6; letter-spacing: normal; }
+.product-detail label { display: block; margin: 0 0 8px; font-size: 12px; }
+.product-detail select { width: 100%; min-height: 44px; padding: 10px; border: 1px solid #aaa; background: white; }
+.product-detail .primary-button { margin-top: 14px; font-size: 13px; }
+.product-detail > small { font-size: 10px; color: #666; }
+.size-heading { display: flex; justify-content: space-between; margin: 35px 0 12px; font-size: 10px; }
+.size-heading button { border: 0; background: none; font-size: 9px; text-decoration: underline; }
+.sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 28px; }
+.sizes button { padding: 12px 3px; border: 1px solid #aaa; background: transparent; font-size: 10px; }
+.sizes button.is-active { color: white; background: #111; border-color: #111; }
+.video-overlay { padding: 6vw; }
+.video-overlay > .overlay-close { color: white; }
+.video-frame { position: relative; width: 100%; max-width: 1250px; aspect-ratio: 16/8; overflow: hidden; background: black; }
+.video-frame img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.65); transition: 8s linear; }
+.video-frame.is-playing img { transform: scale(1.12); filter: brightness(.8); }
+.video-frame > button { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 80px; height: 80px; border: 1px solid white; border-radius: 50%; color: white; background: rgb(0 0 0 / .15); transform: translate(-50%, -50%); }
+.video-title { position: absolute; left: 35px; bottom: 35px; display: grid; }
+.video-title span { font-size: 8px; letter-spacing: .3em; }
+.video-title strong { font-family: "Song Myung"; font-size: 28px; font-weight: 400; }
+.video-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #555; }
+.video-progress i { display: block; height: 100%; width: 0; background: white; }
+.video-frame.is-playing .video-progress i { width: 100%; transition: width 12s linear; }
+.toast { position: fixed; z-index: 150; left: 50%; bottom: 28px; padding: 13px 22px; color: white; background: rgb(15 15 15 / .94); font-size: 11px; transform: translateX(-50%); animation: toastIn .35s ease; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } }
+

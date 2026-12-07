@@ -1,0 +1,45 @@
+/* 01. 공통 설정 */
+
+:root {
+  color: #111;
+  background: #f2f1ef;
+  font-family: "Noto Sans KR", sans-serif;
+  font-synthesis: none;
+  --red: #b32630;
+  --blue: #234a8d;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-snap-type: none; }
+  body { margin: 0; min-width: 320px; overflow-x: hidden; }
+  button, a { color: inherit; }
+  button { cursor: pointer; }
+  a { text-decoration: none; }
+  img { display: block; }
+}
+
+::selection { color: white; background: var(--red); }
+.site-shell { overflow: hidden; background: #f5f4f2; }
+.scroll-section {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+.section-animate {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(34px) scale(.94);
+  transition:
+    opacity .55s ease,
+    filter .55s ease,
+    transform .65s cubic-bezier(.18, 1.35, .35, 1);
+  will-change: opacity, filter, transform;
+}
+.scroll-section.is-in-view .section-animate {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+.scroll-section.is-in-view .section-animate:nth-child(2) { transition-delay: .14s; }
+.scroll-section.is-in-view .section-animate:nth-child(3) { transition-delay: .28s; }
+.scroll-section.is-in-view .section-animate:nth-child(4) { transition-delay: .42s; }

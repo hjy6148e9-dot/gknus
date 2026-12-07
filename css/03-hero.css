@@ -1,0 +1,39 @@
+/* 03. 메인 배너 */
+.hero { position: relative; height: 100svh; min-height: 590px; overflow: hidden; color: white; background: #181818; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .2), transparent 45%, rgb(0 0 0 / .16)), linear-gradient(0deg, rgb(0 0 0 / .34), transparent 35%); pointer-events: none; }
+.hero-slide { position: absolute; inset: -8%; background-size: cover; background-position: center; opacity: 0; transform: scale(1.04); transition: opacity .85s ease; }
+.hero-slide.hero-slide--main { inset: 0; background-image: url("../img/hero-joseon-basketball.webp"); transform: none; }
+.hero-slide.hero-slide--limited { inset: 0; background-image: url("../img/hero-limited-backdrop.webp"); background-color: #101113; background-size: cover; background-repeat: no-repeat; transform: none; }
+.hero-limited-products { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
+.hero-slide.hero-slide--campaign { inset: 0; background-image: url("../img/hero-joseon-gimbap.webp"); transform: none; }
+.hero-slide--campaign:focus-visible { outline: 3px solid white; outline-offset: -8px; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide:nth-child(2) { background-position: center; filter: saturate(.9); }
+.hero-slide:nth-child(3) { background-position: center; }
+.hero-copy { position: absolute; z-index: 2; top: 29%; width: 36%; animation: heroCopy .8s ease both; }
+.hero-copy--right { right: 8.5%; text-align: left; }
+.hero-copy--left { top: 16%; left: 9%; text-align: left; }
+.hero-copy p { margin: 0 0 20px; font-size: 10px; letter-spacing: .42em; }
+.hero-copy h1 { margin: 0; font-family: "Song Myung", serif; font-size: clamp(52px, 6vw, 92px); line-height: .92; font-weight: 400; text-shadow: 0 2px 18px rgb(0 0 0 / .25); transform: rotate(-3deg); }
+.hero-copy h1 span { display: block; }
+.hero-copy a { display: inline-flex; align-items: center; gap: 16px; margin-top: 30px; padding-bottom: 7px; border-bottom: 1px solid white; font-size: 11px; letter-spacing: .12em; }
+.hero-copy--campaign h1 {
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  -webkit-text-stroke: 1px rgb(9 18 33 / .9);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgb(0 0 0 / .55), 0 6px 20px rgb(0 0 0 / .85);
+}
+.hero-copy--campaign p { display: inline-block; padding: 7px 12px; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; background: rgb(9 18 33 / .65); }
+.hero-copy--campaign a { padding: 12px 18px; border: 1px solid rgb(255 255 255 / .8); border-radius: 30px; background: rgb(9 18 33 / .72); font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px black; }
+@keyframes heroCopy { from { opacity: 0; transform: translateY(15px); } }
+.hero-arrow { position: absolute; z-index: 3; top: 50%; border: 0; padding: 10px; color: white; background: transparent; }
+.hero-arrow--left { left: 2%; transform: rotate(180deg); }
+.hero-arrow--right { right: 2%; }
+.hero-dots { position: absolute; z-index: 3; bottom: 27px; left: 50%; display: flex; gap: 11px; transform: translateX(-50%); }
+.hero-dots button { width: 7px; height: 7px; padding: 0; border: 1px solid white; border-radius: 50%; background: transparent; transition: .25s; }
+.hero-dots button.is-active { width: 25px; border-radius: 5px; background: white; }
+.scroll-cue { position: absolute; z-index: 2; bottom: 26px; right: 5%; display: flex; align-items: center; gap: 9px; font-size: 8px; letter-spacing: .2em; }
+.scroll-cue span { width: 27px; height: 1px; background: white; }
+

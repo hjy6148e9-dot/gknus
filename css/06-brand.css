@@ -1,0 +1,30 @@
+/* 06. 브랜드 및 캠페인 */
+.story { min-height: 100svh; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(45px, 8vw, 130px); background: #ebe9e5; }
+.story-copy h2 { margin: 21px 0; font-family: "Song Myung"; font-size: clamp(39px, 4.4vw, 64px); line-height: 1.12; font-weight: 400; word-break: keep-all; }
+.story-copy > span { color: #6b6864; font-size: 12px; line-height: 2; }
+.story-copy > .brand-intro { margin: 0; color: #47423c; font-size: 18px; line-height: 1.85; letter-spacing: normal; word-break: keep-all; }
+.story-copy > ul { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.story-copy > ul > li { position: relative; margin: 0; padding: 0; color: #292621; font-size: 18px; line-height: 1.8; word-break: keep-all; }
+.story-copy > ul > li::before { content: ""; position: absolute; top: .75em; left: -17px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.story-copy a, .story-copy > button { display: flex; align-items: center; gap: 15px; width: max-content; margin-top: 35px; padding: 0 0 7px; border: 0; border-bottom: 1px solid #222; color: inherit; background: transparent; font-family: inherit; font-size: 11px; }
+.story-visual { position: relative; }
+.story-visual img { width: 100%; min-height: 440px; max-height: 620px; object-fit: cover; filter: saturate(.75) contrast(1.08); }
+.story-stamp { position: absolute; right: -25px; bottom: 45px; width: 105px; height: 105px; display: grid; place-content: center; color: white; background: var(--red); font-family: "Song Myung"; text-align: center; font-size: 34px; transform: rotate(6deg); }
+.story-stamp small { font-family: sans-serif; font-size: 6px; letter-spacing: .2em; }
+
+.film-banner { position: relative; height: 100svh; overflow: hidden; color: white; background: #222; }
+.film-banner > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+.film-banner:hover > img { transform: scale(1.025); }
+.film-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .5), transparent 65%), linear-gradient(0deg, rgb(0 0 0 / .55), transparent 60%); pointer-events: none; }
+.film-overlay { position: absolute; z-index: 2; left: 7%; bottom: 20%; }
+.film-overlay p { margin: 0 0 12px; font-size: 9px; letter-spacing: .25em; }
+.film-overlay h2 { margin: 0; font-family: "Song Myung"; font-size: clamp(44px, 5vw, 72px); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; -webkit-text-stroke: 1px rgb(9 18 33 / .9); paint-order: stroke fill; text-shadow: 0 3px 0 rgb(0 0 0 / .55), 0 6px 20px rgb(0 0 0 / .85); }
+.film-overlay h2 span { display: block; }
+.film-overlay::before { content: ""; display: block; width: 54px; height: 3px; margin-bottom: 16px; background: linear-gradient(90deg, #b32630, #eacb83); }
+.film-overlay p { text-shadow: 0 2px 5px black; }
+.film-banner > button { position: absolute; z-index: 3; top: 50%; left: 72%; display: flex; align-items: center; gap: 17px; border: 0; color: white; background: transparent; font-size: 9px; letter-spacing: .25em; }
+.film-banner > button.section-animate { transform: translate(-50%, calc(-50% + 34px)) scale(.94); }
+.film-banner.is-in-view > button.section-animate { transform: translate(-50%, -50%); transition-delay: .15s; }
+.film-banner > button svg { width: 68px; height: 68px; padding: 18px; border: 1px solid white; border-radius: 50%; transition: .3s; }
+.film-banner > button:hover svg { color: #111; background: white; transform: scale(1.06); }
+

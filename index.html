@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<!-- GitHub upload copy. Source project: gknus_vscode. -->
+<html lang="ko">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   gknus조선 | 전통 스포츠 쇼핑몰
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <!-- JavaScript 기능별 파일 (순서 유지) -->
+  <script defer src="js/01-common.js"></script>
+  <script defer src="js/02-dialog.js"></script>
+  <script defer src="js/03-banner.js"></script>
+  <script defer src="js/04-products.js"></script>
+  <script defer src="js/05-detail.js"></script>
+  <script defer src="js/06-cart.js"></script>
+  <script defer src="js/07-search.js"></script>
+  <script defer src="js/08-events.js"></script>
+  <script defer src="js/09-brand-story.js"></script>
+ </head>
+ <body>
+  <main class="site-shell">
+   <!-- #region 01. 상단 메뉴 -->
+   <header class="topbar">
+    <a class="brand" href="#top">
+     <span class="brand-mark">
+      越
+     </span>
+     <span class="brand-type">
+      GKNUS조선
+     </span>
+    </a>
+    <nav aria-label="주요 메뉴" class="desktop-nav">
+     <a href="#categories">
+      카테고리
+     </a>
+     <a href="#limited">
+      한정판
+     </a>
+     <a href="#story">
+      브랜드
+     </a>
+     <a href="#film">
+      캠페인
+     </a>
+    </nav>
+    <div class="nav-actions">
+     <button aria-label="상품 검색" id="search-open">
+      검색
+     </button>
+     <button aria-label="장바구니" id="cart-open">
+      장바구니
+      <span id="cart-count">
+       0
+      </span>
+     </button>
+     <button aria-label="전체 메뉴" id="menu-open">
+      ☰
+     </button>
+    </div>
+   </header>
+   <!-- #endregion -->
+   <!-- #region 02. 메인 배너 -->
+   <section class="hero scroll-section" id="top">
+    <div aria-label="전통 스포츠웨어를 입고 농구공을 든 인물" class="hero-slide hero-slide--main is-active" role="img">
+    </div>
+    <a aria-label="한정판 운동화 컬렉션 보기" class="hero-slide hero-slide--limited" href="#limited" inert>
+     <img alt="기와 위에 놓인 홍매화·청룡·금룡 하이 운동화 전체 모습" class="hero-limited-products" src="img/hero-limited-products.webp"/>
+    </a>
+    <a aria-label="홍보영상 구역으로 이동" class="hero-slide hero-slide--campaign" href="#film" inert>
+    </a>
+    <div class="hero-copy hero-copy--right">
+     <p id="hero-eyebrow">
+      gknus조선 2026
+     </p>
+     <h1 id="hero-title">
+      <span>
+       전통을
+      </span>
+      <span>
+       뛰어넘다
+      </span>
+     </h1>
+     <a hidden id="hero-cta">
+      컬렉션 보기 ›
+     </a>
+    </div>
+    <button aria-label="이전 배너" class="hero-arrow hero-arrow--left" id="hero-prev">
+     ➜
+    </button>
+    <button aria-label="다음 배너" class="hero-arrow hero-arrow--right" id="hero-next">
+     ➜
+    </button>
+    <div class="hero-dots">
+     <button aria-label="배너 1" class="is-active">
+     </button>
+     <button aria-label="배너 2">
+     </button>
+     <button aria-label="배너 3">
+     </button>
+    </div>
+    <div class="scroll-cue">
+     <span>
+     </span>
+     SCROLL
+    </div>
+   </section>
+   <!-- #endregion -->
+   <!-- #region 03. 카테고리 -->
+   <section class="category-section section-pad scroll-section" id="categories">
+    <div class="section-heading category-heading">
+     <p>
+      SHOP BY CATEGORY
+     </p>
+     <h2>
+      조선의 멋, 오늘의 움직임
+     </h2>
+    </div>
+    <div class="category-grid">
+     <a class="category-card" href="#limited">
+      <img alt="태극과 전통 문양을 담은 신발 컬렉션" src="img/category-shoes-clean.webp"/>
+      <span class="category-shade">
+      </span>
+      <span class="category-label">
+       <small>
+        FOOTWEAR
+       </small>
+       <span class="category-name">신발</span>
+       <i aria-hidden="true"></i>
+      </span>
+     </a>
+     <a class="category-card" href="#story">
+      <img alt="의류 컬렉션" src="img/category-apparel.webp"/>
+      <span class="category-shade">
+      </span>
+      <span class="category-label">
+       <small>
+        APPAREL
+       </small>
+       <span class="category-name">의류</span>
+       <i aria-hidden="true"></i>
+      </span>
+     </a>
+    <a class="category-card" href="#story">
+      <img alt="액세서리 컬렉션" src="img/category-accessories.webp"/>
+      <span class="category-shade">
+      </span>
+      <span class="category-label">
+       <small>
+        ACCESSORIES
+       </small>
+       <span class="category-name">액세서리</span>
+       <i aria-hidden="true"></i>
+      </span>
+     </a>
+    </div>
+   </section>
+   <!-- #endregion -->
+   <!-- #region 04. 한정판 상품 12종 -->
+   <section class="limited-section scroll-section" id="limited">
+    <div class="limited-heading">
+     <span class="seal">
+      韓
+     </span>
+     <p>
+      ONLY IN KOREA
+     </p>
+     <h2>
+      KOREA LIMITED
+     </h2>
+     <div>
+      <i>
+      </i>
+      <i>
+      </i>
+     </div>
+    </div>
+    <div class="product-viewport">
+     <div class="product-track" id="product-track">
+      <article class="product-card" data-color="홍매화 / 백색" data-id="1" data-price="249000">
+       <span class="product-number">
+        01
+       </span>
+       <img alt="홍매화 하이 01" src="img/limited/hongmaehwa-high.webp"/>
+       <div class="product-info">
+        <p>
+         HONGMAEHWA HIGH
+        </p>
+        <h3>
+         홍매화 하이 01
+        </h3>
+        <strong>
+         249,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="청화 / 백색" data-id="2" data-price="259000">
+       <span class="product-number">
+        02
+       </span>
+       <img alt="청룡 하이 02" src="img/limited/cheongryong-high.webp"/>
+       <div class="product-info">
+        <p>
+         CHEONGRYONG HIGH
+        </p>
+        <h3>
+         청룡 하이 02
+        </h3>
+        <strong>
+         259,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="먹색 / 금색" data-id="3" data-price="279000">
+       <span class="product-number">
+        03
+       </span>
+       <img alt="금룡 하이 03" src="img/limited/geumryong-high.webp"/>
+       <div class="product-info">
+        <p>
+         GEUMRYONG HIGH
+        </p>
+        <h3>
+         금룡 하이 03
+        </h3>
+        <strong>
+         279,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="태극 / 먹색" data-id="4" data-price="239000">
+       <span class="product-number">
+        04
+       </span>
+       <img alt="태극 운문 로우 04" src="img/limited/taegeuk-cloud-low.webp"/>
+       <div class="product-info">
+        <p>
+         TAEGEUK CLOUD LOW
+        </p>
+        <h3>
+         태극 운문 로우 04
+        </h3>
+        <strong>
+         239,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="청화 / 미색" data-id="5" data-price="289000">
+       <span class="product-number">
+        05
+       </span>
+       <img alt="경복 파도 하이 05" src="img/limited/gyeongbok-wave-high.webp"/>
+       <div class="product-info">
+        <p>
+         GYEONGBOK WAVE HIGH
+        </p>
+        <h3>
+         경복 파도 하이 05
+        </h3>
+        <strong>
+         289,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="먹색 / 백색" data-id="6" data-price="269000">
+       <span class="product-number">
+        06
+       </span>
+       <img alt="묵룡 로우 06" src="img/limited/ink-dragon-low.webp"/>
+       <div class="product-info">
+        <p>
+         INK DRAGON LOW
+        </p>
+        <h3>
+         묵룡 로우 06
+        </h3>
+        <strong>
+         269,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="단청 / 주홍" data-id="7" data-price="299000">
+       <span class="product-number">
+        07
+       </span>
+       <img alt="단청 연화 하이 07" src="img/limited/dancheong-lotus-high.webp"/>
+       <div class="product-info">
+        <p>
+         DANCHEONG LOTUS HIGH
+        </p>
+        <h3>
+         단청 연화 하이 07
+        </h3>
+        <strong>
+         299,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="먹색 / 은색" data-id="8" data-price="279000">
+       <span class="product-number">
+        08
+       </span>
+       <img alt="매화 학 로우 08" src="img/limited/plum-crane-low.webp"/>
+       <div class="product-info">
+        <p>
+         PLUM CRANE LOW
+        </p>
+        <h3>
+         매화 학 로우 08
+        </h3>
+        <strong>
+         279,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="비취 / 미색" data-id="9" data-price="259000">
+       <span class="product-number">
+        09
+       </span>
+       <img alt="비취 학 로우 09" src="img/limited/jade-crane-low.webp"/>
+       <div class="product-info">
+        <p>
+         JADE CRANE LOW
+        </p>
+        <h3>
+         비취 학 로우 09
+        </h3>
+        <strong>
+         259,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="연보라 / 분홍" data-id="10" data-price="289000">
+       <span class="product-number">
+        10
+       </span>
+       <img alt="무궁화 하이 10" src="img/limited/mugunghwa-high.webp"/>
+       <div class="product-info">
+        <p>
+         MUGUNGHWA HIGH
+        </p>
+        <h3>
+         무궁화 하이 10
+        </h3>
+        <strong>
+         289,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="먹색 / 주황" data-id="11" data-price="309000">
+       <span class="product-number">
+        11
+       </span>
+       <img alt="백호 러너 11" src="img/limited/white-tiger-runner.webp"/>
+       <div class="product-info">
+        <p>
+         WHITE TIGER RUNNER
+        </p>
+        <h3>
+         백호 러너 11
+        </h3>
+        <strong>
+         309,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+      <article class="product-card" data-color="먹색 / 금색" data-id="12" data-price="269000">
+       <span class="product-number">
+        12
+       </span>
+       <img alt="한글 기하 로우 12" src="img/limited/hangeul-geometric-low.webp"/>
+       <div class="product-info">
+        <p>
+         HANGEUL GEOMETRIC LOW
+        </p>
+        <h3>
+         한글 기하 로우 12
+        </h3>
+        <strong>
+         269,000원
+        </strong>
+        <button class="detail-button" type="button">
+         자세히 보기
+        </button>
+       </div>
+      </article>
+     </div>
+    </div>
+    <div class="carousel-controls">
+     <button aria-label="이전 상품" id="product-prev">
+      ➜
+     </button>
+     <span id="page-number">
+      01 / 04
+     </span>
+     <button aria-label="다음 상품" id="product-next">
+      ➜
+     </button>
+    </div>
+   </section>
+   <!-- #endregion -->
+   <!-- #region 05. 브랜드 소개 -->
+   <section class="story section-pad scroll-section" id="story">
+    <div class="story-copy">
+     <p>
+      HERITAGE IN MOTION
+     </p>
+     <h2>
+      과거를 입고,
+      <br/>
+      미래로 달리다.
+     </h2>
+     <p class="brand-intro">
+      전통 복식의 선과 운동복의 기능을 엮어,
+      낯설지만 분명한 한국의 움직임을 만듭니다.
+     </p>
+     <ul>
+      <li>
+       전통 문양을 현대적으로 재해석한 디자인
+      </li>
+      <li>
+       일상 스포츠 패션에 어울리는 운동화
+      </li>
+      <li>
+       의류와 액세서리 컬렉션은 기획 이미지로 소개
+      </li>
+     </ul>
+     <button aria-controls="brand-story-dialog" aria-haspopup="dialog" data-brand-story-trigger id="brand-story-open" type="button">
+      이야기 보기 ›
+     </button>
+    </div>
+    <button aria-controls="brand-story-dialog" aria-haspopup="dialog" aria-label="사진을 눌러 브랜드 이야기 보기" class="story-visual story-visual-button" data-brand-story-trigger type="button">
+     <img alt="한옥 마당에서 전통 문양 스포츠웨어와 매화 운동화를 착용하고 달리기를 준비하는 모습" src="img/brand-heritage-motion.webp"/>
+     <span class="story-stamp">
+      朝鮮
+      <br/>
+      <small>
+       gknus조선
+      </small>
+     </span>
+    </button>
+   </section>
+   <!-- #endregion -->
+   <!-- #region 07. 캠페인 -->
+   <section class="film-banner scroll-section" id="film">
+    <img alt="김밥 로켓을 타고 날아가는 선비 캠페인" src="img/hero-joseon-gimbap.webp"/>
+    <div class="film-overlay">
+     <p>
+      gknus조선 FLIGHT · CAMPAIGN 01
+     </p>
+     <h2>
+      <span>조선,</span>
+      <span>날아오르다</span>
+     </h2>
+    </div>
+    <button aria-label="캠페인 이미지 보기" id="film-open">
+     ▷
+     <span>
+      VIEW CAMPAIGN
+     </span>
+    </button>
+   </section>
+   <!-- #endregion -->
+   <!-- #region 08. 하단 정보 -->
+   <footer class="footer" id="support">
+    <div class="footer-main">
+     <a class="brand footer-brand" href="#top">
+      <span class="brand-mark">
+       越
+      </span>
+      <span class="brand-type">
+       GKNUS조선
+      </span>
+     </a>
+     <div class="footer-links">
+      <div>
+       <strong>
+        고객지원
+       </strong>
+       <a href="#" id="contact-open">
+        1:1 문의 (시연)
+       </a>
+      </div>
+      <div>
+       <strong>
+        컬렉션
+       </strong>
+       <a href="#limited">
+        한정판 운동화
+       </a>
+       <a href="#categories">
+        카테고리
+       </a>
+      </div>
+      <div>
+       <strong>
+        회사정보
+       </strong>
+       <a href="#story">
+        회사소개
+       </a>
+       <a href="#film">
+        캠페인
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>
+      ㈜조선애슬레틱스 (가상 브랜드)
+      <br/>
+      고객센터 080-1894-2026 · support@josun-athletics.kr (가상 연락처)
+      <br/>
+      Copyright © 2026 gknus조선.
+     </p>
+     <p class="disclaimer">
+      교육용 웹사이트입니다. 실제 판매, 결제 및 문의 전송은 지원하지 않습니다.
+     </p>
+     <a href="#top">
+      TOP ↑
+     </a>
+    </div>
+   </footer>
+   <!-- #endregion -->
+   <!-- #region 09. 상품 상세 -->
+   <div class="overlay product-overlay" hidden="" id="detail">
+    <div aria-labelledby="detail-name" aria-modal="true" class="product-modal" role="dialog">
+     <button aria-label="닫기" class="overlay-close" data-close="detail" type="button"></button>
+     <div class="product-image">
+      <img alt="상품 이미지" id="detail-image"/>
+     </div>
+     <div class="product-detail">
+      <p>
+       gknus조선 LIMITED / 2026
+      </p>
+      <h2 id="detail-name">
+      </h2>
+      <span id="detail-en">
+      </span>
+      <strong id="detail-price">
+      </strong>
+      <table>
+       <tbody>
+        <tr>
+         <th>
+          색상
+         </th>
+         <td id="detail-color">
+         </td>
+        </tr>
+        <tr>
+         <th>
+          크기
+         </th>
+         <td>
+          250~290 mm
+         </td>
+        </tr>
+        <tr>
+         <th>
+          소재(기획)
+         </th>
+         <td>
+          합성가죽, 고무 밑창
+         </td>
+        </tr>
+        <tr>
+         <th>
+          용도
+         </th>
+         <td>
+          일상 패션 및 가벼운 활동
+         </td>
+        </tr>
+        <tr>
+         <th>
+          관리
+         </th>
+         <td>
+          부드러운 천으로 오염 제거
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <p class="product-note">
+       전통 문양을 현대 운동화에 적용한 가상 상품입니다.
+      </p>
+      <form id="purchase-form">
+       <label for="size">
+        사이즈 선택
+       </label>
+       <select id="size" required="">
+        <option>
+         250
+        </option>
+        <option>
+         260
+        </option>
+        <option selected="">
+         270
+        </option>
+        <option>
+         280
+        </option>
+        <option>
+         290
+        </option>
+       </select>
+       <button class="primary-button" type="submit">
+        장바구니에 담기
+       </button>
+      </form>
+     </div>
+    </div>
+   </div>
+   <!-- #endregion -->
+   <!-- #region 10. 장바구니 -->
+   <aside class="side-panel cart-panel" hidden="" id="cart">
+    <button aria-label="닫기" class="overlay-close" data-close="cart">
+     ×
+    </button>
+    <p>
+     SHOPPING BAG
+    </p>
+    <h2>
+     장바구니
+    </h2>
+    <div class="cart-list" id="cart-list">
+    </div>
+    <div class="cart-total">
+     <span>
+      합계
+     </span>
+     <strong id="cart-total">
+      0원
+     </strong>
+    </div>
+    <button class="primary-button" id="checkout">
+     구매하기 (시연)
+    </button>
+   </aside>
+   <!-- #endregion -->
+   <!-- #region 11. 전체 메뉴 -->
+   <aside class="side-panel" hidden="" id="menu">
+    <button aria-label="닫기" class="overlay-close" data-close="menu">
+     ×
+    </button>
+    <p>
+     MENU
+    </p>
+    <p class="menu-item">
+     홈
+    </p>
+    <p class="menu-item">
+     카테고리
+    </p>
+    <p class="menu-item">
+     한정판
+    </p>
+    <p class="menu-item">
+     브랜드
+    </p>
+    <p class="menu-item">
+     문의
+    </p>
+   </aside>
+   <!-- #endregion -->
+   <!-- #region 12. 검색 -->
+   <div class="overlay" hidden="" id="search">
+    <button aria-label="닫기" class="overlay-close" data-close="search">
+     ×
+    </button>
+    <div class="search-panel">
+     <p>
+      SEARCH
+     </p>
+     <div>
+      <input aria-label="상품명 검색" id="search-input" placeholder="상품명을 입력하세요"/>
+     </div>
+     <section id="search-results">
+     </section>
+    </div>
+   </div>
+   <!-- #endregion -->
+   <!-- #region 13. 문의 양식 -->
+   <div class="overlay" hidden="" id="contact">
+    <div aria-label="문의" class="account-modal" role="dialog">
+     <button aria-label="닫기" class="overlay-close" data-close="contact">
+      ×
+     </button>
+     <p>
+      CONTACT
+     </p>
+     <h2>
+      1:1 문의
+     </h2>
+     <p class="contact-note">
+      교육용 입력 양식입니다. 실제 개인정보는 입력하지 마세요. 전송되지 않습니다.
+     </p>
+     <form id="contact-form">
+      <label>
+       문의 유형
+       <select required="">
+        <option>
+         상품 정보
+        </option>
+        <option>
+         사이즈
+        </option>
+        <option>
+         기타
+        </option>
+       </select>
+      </label>
+      <label>
+       문의 내용
+       <textarea placeholder="예시 문의 내용을 입력하세요" required=""></textarea>
+      </label>
+      <button class="primary-button" type="submit">
+       문의하기 (시연)
+      </button>
+     </form>
+    </div>
+   </div>
+   <!-- #endregion -->
+   <!-- #region 14. 홍보 이미지 팝업 -->
+   <div class="overlay video-overlay" hidden="" id="campaign">
+    <button aria-label="닫기" class="overlay-close" data-close="campaign">
+     ×
+    </button>
+    <div class="video-frame">
+     <img alt="김밥 로켓을 타고 날아가는 선비 캠페인 이미지" src="img/hero-joseon-gimbap.webp"/>
+     <div class="video-title">
+      <span>
+       CAMPAIGN IMAGE 01
+      </span>
+      <strong>
+       gknus조선 FLIGHT
+      </strong>
+      <p>
+       홍보 이미지 · 실제 영상은 포함되지 않음
+      </p>
+     </div>
+    </div>
+   </div>
+   <!-- #endregion -->
+   <!-- #region 15. 알림 -->
+   <div class="toast" hidden="" id="toast" role="status">
+   </div>
+   <!-- #endregion -->
+   <!-- #region 16. 브랜드 스토리 팝업 -->
+   <dialog aria-labelledby="brand-story-title" class="brand-story-dialog" id="brand-story-dialog">
+    <header class="brand-story-header">
+     <div>
+      <p>GKNUS조선 · BRAND STORY</p>
+      <h2 id="brand-story-title">전통은, 지금도 움직인다.</h2>
+     </div>
+     <button aria-label="브랜드 이야기 닫기" class="brand-story-close" id="brand-story-close" type="button">×</button>
+    </header>
+    <div class="brand-story-body">
+     <figure class="brand-story-portrait">
+      <img alt="갓과 전통 문양 의상을 입은 인물" height="584" src="img/brand-story-portrait.webp" width="803"/>
+      <figcaption>HERITAGE IN MOTION</figcaption>
+     </figure>
+     <div class="brand-story-text">
+      <p class="brand-story-lead">궁궐의 처마 아래 새겨진 선과<br/>골목을 달리는 운동화가 만난다면?</p>
+      <p>GKNUS조선은 이 작은 상상에서 시작됩니다. 오래된 멋을 유리 진열장 밖으로 꺼내, 오늘의 거리에서 다시 움직이게 하는 것. 우리가 그리고 싶은 장면입니다.</p>
+      <section>
+       <h3><span>01</span> 오래된 선, 새로운 발걸음</h3>
+       <p>홍매화의 붉은 가지, 청룡의 물결, 금룡의 빛. 전통의 색과 문양을 운동화와 옷의 실루엣에 담습니다. 익숙한 풍경 속에서도 나만의 이야기가 드러나도록.</p>
+      </section>
+      <section>
+       <h3><span>02</span> 격식보다 자유로운 상상</h3>
+       <p>갓을 쓰고 코트로 뛰어들고, 도포 자락을 바람에 맡기고, 김밥 로켓을 타고 하늘로 날아오릅니다. 전통을 대하는 우리의 방식은 존중 위에 유쾌한 상상을 더하는 일입니다.</p>
+      </section>
+      <section>
+       <h3><span>03</span> 다음 이야기는 당신의 것</h3>
+       <p>처음 걷는 길, 친구를 만나는 오후, 어제보다 한 걸음 더 나아가는 순간. 특별한 무대가 아니어도 좋습니다. 우리의 전통은 당신의 일상과 만날 때 새로운 이야기가 됩니다.</p>
+      </section>
+      <p class="brand-story-signature">과거를 입고, 미래로 달리다.<br/><strong>GKNUS조선</strong></p>
+     </div>
+    </div>
+   </dialog>
+   <!-- #endregion -->
+  </main>
+ </body>
+</html>

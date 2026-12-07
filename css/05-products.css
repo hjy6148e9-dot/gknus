@@ -1,0 +1,30 @@
+/* 05. 한정판 상품 */
+.limited-section { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 95px clamp(24px, 5vw, 80px) 78px; overflow: hidden; color: white; background: #151517 url("../img/limited-ink-roof-bg.webp") center bottom/cover no-repeat; }
+.limited-section::before { content: ""; position: absolute; inset: 0; background: rgb(9 9 11 / .12); pointer-events: none; }
+.limited-heading { position: relative; z-index: 2; text-align: center; }
+.limited-heading .seal { position: absolute; left: calc(50% - 155px); top: 4px; display: grid; place-items: center; width: 30px; height: 30px; color: #e7a7a7; border: 1px solid #a45c5c; font-family: "Song Myung"; font-size: 14px; transform: rotate(-7deg); }
+.limited-heading p { margin: 0 0 8px; color: #aaa; font-size: 8px; letter-spacing: .43em; }
+.limited-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 40px); font-weight: 300; letter-spacing: .27em; }
+.limited-heading > div { display: flex; width: 58px; margin: 16px auto 0; }
+.limited-heading i { display: block; width: 50%; height: 3px; background: var(--red); }
+.limited-heading i + i { background: var(--blue); }
+.product-viewport { position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 35px auto 0; overflow: hidden; }
+.product-track { display: flex; transform: translateX(calc(var(--product-index) * -100%)); transition: transform .5s cubic-bezier(.22, .72, .25, 1); }
+.product-page { min-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 27px; }
+.product-card { position: relative; min-height: 400px; display: flex; flex-direction: column; justify-content: end; cursor: pointer; }
+.product-card::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 102px; height: 18px; border-radius: 50%; background: rgb(0 0 0 / .7); filter: blur(11px); }
+.product-card img { position: relative; z-index: 1; width: 100%; height: 240px; object-fit: contain; transition: transform .5s ease; }
+.product-card:hover img { transform: translateY(-10px) scale(1.04); }
+.product-number { position: absolute; top: 10px; left: 0; color: rgb(255 255 255 / .35); font-family: Georgia, serif; font-size: 12px; font-style: italic; }
+.product-info { position: relative; z-index: 3; padding: 17px 0 0; text-align: center; opacity: .75; transition: opacity .3s, transform .3s; }
+.product-info p { margin: 0 0 4px; color: #999; font-size: 7px; letter-spacing: .25em; }
+.product-info h3 { margin: 0; font-family: "Song Myung"; font-size: 20px; font-weight: 400; }
+.product-info strong { display: block; margin-top: 6px; font-size: 11px; font-weight: 400; }
+.product-info button { margin-top: 12px; padding: 7px 0; border: 0; border-bottom: 1px solid white; color: white; background: none; font-size: 10px; opacity: 0; transform: translateY(5px); transition: .3s; }
+.product-card:hover .product-info { opacity: 1; transform: translateY(-5px); }
+.product-card:hover .product-info button { opacity: 1; transform: none; }
+.carousel-controls { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 20px; }
+.carousel-controls button { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #656565; border-radius: 50%; color: white; background: transparent; }
+.carousel-controls button:first-child { transform: rotate(180deg); }
+.carousel-controls span { font-family: Georgia, serif; font-size: 10px; letter-spacing: .2em; }
+
